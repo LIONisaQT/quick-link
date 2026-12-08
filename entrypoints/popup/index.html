@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Link</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">YOUR SAVED LINKS</p>
+          <h1>Quick Link</h1>
+        </div>
+      </header>
+
+      <form id="add-form" class="add-form">
+        <label for="link-name">Name</label>
+        <input
+          id="link-name"
+          name="name"
+          type="text"
+          maxlength="120"
+          placeholder="e.g. Project dashboard"
+          autocomplete="off"
+          required
+        />
+        <label for="link-url">URL</label>
+        <input
+          id="link-url"
+          name="url"
+          type="url"
+          maxlength="2048"
+          placeholder="https://example.com"
+          autocomplete="url"
+          required
+        />
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Add link</button>
+          <button class="button button-secondary" id="current-tab" type="button">
+            Use current tab
+          </button>
+        </div>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section class="saved-section" aria-labelledby="saved-heading">
+        <div class="section-heading">
+          <h2 id="saved-heading">Saved links</h2>
+          <span id="link-count" class="link-count"></span>
+        </div>
+        <ul id="link-list" class="link-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>
+          No links yet. Add one above or save the current tab.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
